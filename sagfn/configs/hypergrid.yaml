@@ -1,0 +1,46 @@
+# SA-GFN HyperGrid configuration.
+# Defaults follow the paper's HyperGrid experiments (Madan et al., ICLR 2025,
+# Appendix 9.1 / 9.2).
+
+# --- Environment ---
+setting: low_reward        # "zero_reward" (+1 at sparse corners) or
+                           # "low_reward" (modes at 2^d corners, low reward bulk)
+ndim: 2
+height: 8
+# Low-reward setting reward levels (Malkin et al. 2022 structure):
+#   (R0=1e-4, R1=1.0, R2=3.0) or harder (R0=1e-5, ...).
+R0: 1.0e-4
+R1: 1.0
+R2: 3.0
+
+# --- Reward exponents (Eq. 2 + Behavior reward), paper HyperGrid values ---
+beta_e_bn: 1.0             # extrinsic exponent, Behavior Network
+beta_e_sn: 0.25            # extrinsic exponent, Sibling Network (HyperGrid)
+beta_i: 1.0               # intrinsic (summed) exponent
+beta_sn: 1.0              # outer exponent, Sibling reward
+beta_bn: 1.0              # outer exponent, Behavior reward
+
+# --- RND intrinsic reward ---
+# Coefficient selectable from:
+#   {5e-5, 1e-5, 5e-4, 1e-4, 5e-3, 1e-3, 5e-2, 1e-2}
+rnd_coef: 1.0e-3
+rnd_hidden_dim: 256
+rnd_output_dim: 64
+rnd_n_layers: 2
+rnd_normalize: true
+
+# --- Policies (shared trunk + P_F/P_B heads) ---
+hidden_dim: 256
+n_layers: 2
+shared_trunk: true
+
+# --- Optimization ---
+batch_size: 16
+lr: 0.001                 # one of {0.001, 0.005, 0.01, 0.03}
+logz_lr_multiplier: 10.0  # logZ learning rate = 10x policy LR
+n_iterations: 20000
+
+# --- Bookkeeping ---
+seed: 0
+device: cpu
+eval_every: 100
