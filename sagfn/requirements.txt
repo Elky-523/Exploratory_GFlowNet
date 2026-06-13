@@ -1,0 +1,7 @@
+# Core dependency: torchgfn provides the HyperGrid env, estimators, samplers,
+# the Trajectory Balance loss, and the trajectory container.
+torchgfn>=2.4.1
+torch>=2.1
+# Optional but recommended:
+pyyaml         # YAML config parsing (a minimal fallback parser exists without it)
+matplotlib     # metric plots (--plot); training works without it
